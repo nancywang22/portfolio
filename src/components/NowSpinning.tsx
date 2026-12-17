@@ -15,7 +15,7 @@ export default function NowSpinning() {
   const go = (step: number) => setI((n) => (n + step + total) % total)
 
   return (
-    <div className="border border-line bg-white p-5">
+    <div className="border border-line bg-card p-5">
       <div className="mb-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
         <span>now spinning</span>
         <span>
@@ -25,7 +25,7 @@ export default function NowSpinning() {
 
       <div className="flex items-center gap-5">
         <div className="relative w-24 shrink-0">
-          <Disc spin={playing ? 'fast' : false} className="absolute top-[4%] left-[34%] w-[92%]" />
+          <Disc finish="silver" spin={playing ? 'fast' : false} className="absolute top-[4%] left-[34%] w-[92%]" />
           <img
             key={album.cover}
             src={album.cover}

@@ -5,11 +5,16 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #fafaf8;
-  --color-ink: #18181b;
-  --color-muted: #6b6b73;
-  --color-line: #e6e6e3;
-  --color-pink: #f2a0c4;
+  /* soft cream base (kept low on yellow); lily pink + sage as accents */
+  --color-paper: #f3eee5; /* soft cream paper */
+  --color-card: #faf7f1; /* cards, a touch lighter than the page */
+  --color-ink: #25281f; /* warm near-black */
+  --color-muted: #6d6c62;
+  --color-line: #ddd5c7;
+  --color-pink: #d4707a; /* stargazer lily pink */
+  --color-blush: #e8a6a3;
+  --color-sage: #9aa56a;
+  --color-leaf: #5b7343;
 
   --animate-spin-slow: spin 14s linear infinite;
   --animate-spin-fast: spin 3s linear infinite;
@@ -64,7 +69,7 @@ body {
 }
 
 ::selection {
-  background: #e6dcf7;
+  background: var(--color-blush);
 }
 
 section[id] {
@@ -78,26 +83,87 @@ section[id] {
     border-radius: 9999px;
     /* holographic pastel sheen, like light hitting the data side */
     background:
-      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(24 24 27 / 0.025) 1.5px 2.5px),
+      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(37 40 31 / 0.025) 1.5px 2.5px),
       conic-gradient(
         from 20deg,
-        #f4f4f2,
-        #f6cfe0,
-        #d8cbf2,
-        #c3e3f5,
-        #d3efd6,
-        #f8ebc4,
-        #f4f4f2,
-        #f6cfe0,
-        #d8cbf2,
-        #c3e3f5,
-        #d3efd6,
-        #f8ebc4,
-        #f4f4f2
+        #ece2c6,
+        #a9b27a,
+        #d97f86,
+        #f1e6cb,
+        #7e9457,
+        #e7a19f,
+        #ece2c6,
+        #c3c98f,
+        #d4707a,
+        #f1e6cb,
+        #8fa063,
+        #e7a19f,
+        #ece2c6
       );
     box-shadow:
-      inset 0 0 0 1px rgb(24 24 27 / 0.08),
-      0 12px 40px -12px rgb(24 24 27 / 0.25);
+      inset 0 0 0 1px rgb(37 40 31 / 0.08),
+      0 12px 40px -12px rgb(37 40 31 / 0.25);
+  }
+
+  /* plain silver disc: mostly grey metal with only a faint rainbow glint */
+  .cd-silver {
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0) 0 33%, rgb(170 172 178 / 0.35) 33.5% 35%, rgb(255 255 255 / 0) 35.5%),
+      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(37 40 31 / 0.03) 1.5px 2.5px),
+      conic-gradient(
+        from 30deg,
+        #d9dadd,
+        #f3f3f4,
+        #c4c6cb,
+        #e3e1e6,
+        #b7bac0,
+        #eeeef0,
+        #d9dadd,
+        #f5f5f6,
+        #c2c4c9,
+        #e1e4e3,
+        #b9bcc1,
+        #efeff1,
+        #d9dadd
+      );
+  }
+
+  /* Moober blue: brand blues with a pale silver sheen */
+  .cd-blue {
+    background:
+      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(37 40 31 / 0.03) 1.5px 2.5px),
+      conic-gradient(
+        from 30deg,
+        #b8cffd,
+        #e8eefe,
+        #7198fb,
+        #d6e1fe,
+        #4758f4,
+        #c9d8fe,
+        #b8cffd,
+        #eef2ff,
+        #8aa9fc,
+        #dbe5fe,
+        #5a6ff0,
+        #cfdcfe,
+        #b8cffd
+      );
+  }
+
+  /* plain cream disc, like a printed white label */
+  .cd-cream {
+    background:
+      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(37 40 31 / 0.025) 1.5px 2.5px),
+      conic-gradient(
+        from 30deg,
+        #f1ece2,
+        #fbf9f5,
+        #e4dccd,
+        #f7f3ec,
+        #dbd2c1,
+        #faf8f3,
+        #f1ece2
+      );
   }
 
   /* glare that stays put while the disc spins underneath */
@@ -115,14 +181,14 @@ section[id] {
     inset: 34%;
     border-radius: 9999px;
     background: rgb(255 255 255 / 0.55);
-    box-shadow: inset 0 0 0 1px rgb(24 24 27 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(37 40 31 / 0.08);
   }
   .cd-hole {
     position: absolute;
     inset: 45%;
     border-radius: 9999px;
     background: var(--color-paper);
-    box-shadow: inset 0 0 0 1px rgb(24 24 27 / 0.15);
+    box-shadow: inset 0 0 0 1px rgb(37 40 31 / 0.15);
   }
 }
 

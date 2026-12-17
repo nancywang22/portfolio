@@ -19,14 +19,14 @@ export default function About() {
               seed={6}
               className="absolute -top-5 -right-4 z-10 w-9"
             />
-            <div className="border border-line bg-white p-3">
+            <div className="border border-line bg-card p-3">
               <img
-                src="/nancy.webp"
+                src="/headshot.jpg"
                 alt={profile.name}
-                width={534}
-                height={1024}
+                width={789}
+                height={988}
                 loading="lazy"
-                className="aspect-[4/5] w-full object-cover object-[50%_18%]"
+                className="aspect-[4/5] w-full object-cover object-top"
               />
             </div>
             <figcaption className="mt-3 flex justify-between font-mono text-[11px] text-muted">
@@ -46,8 +46,8 @@ export default function About() {
           <NowSpinning />
 
           {/* quick facts, styled like a tracklist */}
-          <aside className="border border-line bg-white p-6">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">track record</p>
+          <aside className="border border-line bg-card p-6">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">tracks</p>
             <ol className="divide-y divide-dashed divide-line">
               {about.facts.map((note, i) => (
                 <li key={note.label} className="grid grid-cols-[2rem_7rem_1fr] items-baseline gap-x-2 py-2.5">

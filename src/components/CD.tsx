@@ -1,14 +1,18 @@
+export type DiscFinish = 'floral' | 'silver' | 'blue' | 'cream'
+
 interface DiscProps {
   className?: string
   /** 'slow' idles, 'fast' is for hover states, false stays still */
   spin?: 'slow' | 'fast' | false
+  /** disc surface: default is the sage + lily-pink sheen */
+  finish?: DiscFinish
 }
 
-export function Disc({ className = '', spin = 'slow' }: DiscProps) {
+export function Disc({ className = '', spin = 'slow', finish = 'floral' }: DiscProps) {
   const spinClass = spin === 'slow' ? 'animate-spin-slow' : spin === 'fast' ? 'animate-spin-fast' : ''
   return (
     <div className={`aspect-square ${className.includes('absolute') ? '' : 'relative'} ${className}`} aria-hidden="true">
-      <div className={`cd absolute inset-0 ${spinClass}`}>
+      <div className={`cd absolute inset-0 ${finish === 'floral' ? '' : `cd-${finish}`} ${spinClass}`}>
         <div className="cd-hub" />
         <div className="cd-hole" />
       </div>
@@ -22,15 +26,19 @@ interface CoverProps {
   subtitle?: string
   catalog?: string
   colors: [string, string]
+  /** use light text on a dark cover */
+  light?: boolean
   image?: string
   className?: string
 }
 
 /** An album cover sitting inside a clear jewel case. */
-export function JewelCase({ title, subtitle, catalog, colors, image, className = '' }: CoverProps) {
+export function JewelCase({ title, subtitle, catalog, colors, light = false, image, className = '' }: CoverProps) {
+  const text = light ? 'text-white' : 'text-ink'
+  const soft = light ? 'text-white/70' : 'text-ink/60'
   return (
     <div
-      className={`relative aspect-square overflow-hidden rounded-[3px] bg-white shadow-[0_20px_50px_-20px_rgb(24_24_27/0.35)] ring-1 ring-ink/10 ${className}`}
+      className={`relative aspect-square overflow-hidden rounded-[3px] bg-card shadow-[0_20px_50px_-20px_rgb(37_40_31/0.38)] ring-1 ring-ink/10 ${className}`}
     >
       {/* cover art */}
       <div
@@ -41,10 +49,10 @@ export function JewelCase({ title, subtitle, catalog, colors, image, className =
           <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">{catalog}</span>
+            <span className={`font-mono text-[10px] uppercase tracking-[0.2em] ${soft}`}>{catalog}</span>
             <div>
-              <p className="font-serif text-[clamp(1.75rem,4vw,2.75rem)] leading-none text-ink">{title}</p>
-              {subtitle && <p className="mt-2 font-mono text-[11px] text-ink/60">{subtitle}</p>}
+              <p className={`font-serif text-[clamp(1.75rem,4vw,2.75rem)] leading-none ${text}`}>{title}</p>
+              {subtitle && <p className={`mt-2 font-mono text-[11px] ${soft}`}>{subtitle}</p>}
             </div>
           </>
         )}

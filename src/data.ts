@@ -1,17 +1,39 @@
 // Edit this file to update the content of the site.
 
+import type { DiscFinish } from './components/CD'
+
+export interface StackGroup {
+  /** e.g. 'frontend' */
+  label: string
+  items: string[]
+}
+
 export interface Project {
+  /** URL slug: /projects/<slug> */
+  slug: string
   title: string
   category: string
+  /** One line, shown under the title */
+  tagline: string
+  /** A short paragraph, shown on the home page card */
   description: string
-  tech: string[]
+  /** Tech stack, shown as a tracklist on the project page */
+  stack: StackGroup[]
+  /** Bullet points for the project page. Wrap words in **double asterisks** to bold them. */
+  highlights: string[]
   /** Leave out to show the project without a link */
   link?: string
   year: string
   /** Two colors used for the album-cover art */
   cover: [string, string]
+  /** Cover text color: 'dark' (default) or 'light' for dark covers */
+  coverText?: 'dark' | 'light'
+  /** Disc surface that slides out of the case */
+  disc?: DiscFinish
   /** Optional screenshot placed in /public, e.g. '/projects/one.png' */
   image?: string
+  /** Optional app screenshot for the project page, placed in /public */
+  screenshot?: string
 }
 
 export interface Album {
@@ -25,7 +47,7 @@ export const profile = {
   name: 'Nancy Wang',
   status: 'cs & statistics @ uc davis',
   tagline:
-    'Full-stack software engineer and CS & Statistics student at UC Davis. I build products people actually use, and I care about the details the way I care about a good tracklist.',
+    'Full-stack software engineer and CS & Statistics student at UC Davis, building products people actually use.',
   resumeUrl: '/resume.pdf',
   email: 'nancywang28974@gmail.com',
   github: 'https://github.com/nancywang22',
@@ -73,38 +95,66 @@ export const nowSpinning: Album[] = [
 
 export const about = {
   paragraphs: [
-    "I'm a software engineer studying Computer Science & Statistics (Statistical Data Science track) at UC Davis. I build full-stack features for Moober at AggieWorks, a carpool platform with 2,000+ users, and I'm a software engineering intern at Hoost.",
-    "I like owning things end to end, from REST APIs and Postgres data models to the parts of the UI people actually touch. Outside of code, I'm always listening to something, and I collect CDs. Ask me what's on repeat; the player below is a good place to start.",
+    "I'm interested in full-stack development and the technology behind how people discover music.",
   ],
   /** Shown as a numbered list in the "track record" card */
   facts: [
     { label: 'Studying', value: "CS & Statistics, UC Davis '28" },
     { label: 'Building', value: 'Moober @ AggieWorks' },
     { label: 'Interning', value: 'Software Engineering @ Hoost' },
-    { label: 'Also at', value: 'IT @ UC Davis Institute of the Environment' },
-    { label: 'Go-to stack', value: 'React · Next.js · TypeScript · Python' },
   ],
 }
 
 export const projects: Project[] = [
   {
+    slug: 'moober',
     title: 'Moober',
     category: 'full-stack · aggieworks',
+    tagline: 'Carpooling and Uber-splitting for UC Davis students.',
     description:
-      'A carpool platform for UC Davis students with 2,000+ users. I own ride requests end to end (REST APIs, PostgreSQL data models, and auth) and built ride matching on location, price, and availability, with automated Twilio SMS and Resend email alerts. My features shipped over Agile sprints as weekly active users grew 266%.',
-    tech: ['React', 'Next.js', 'PostgreSQL', 'Docker', 'Twilio', 'Cloudflare'],
+      'A carpool platform for UC Davis students with 2,000+ users. I own ride requests end to end and built the ride matching that pairs riders with drivers.',
+    stack: [
+      { label: 'frontend', items: ['React', 'Next.js'] },
+      { label: 'backend', items: ['REST APIs', 'PostgreSQL', 'Twilio', 'Resend'] },
+      { label: 'infra & tools', items: ['Docker', 'Cloudflare', 'GitHub Actions', 'Postman'] },
+    ],
+    highlights: [
+      'Develop full-stack features for a carpool platform with **2,000+ users**, deployed to Cloudflare through **GitHub Actions CI/CD**',
+      'Own ride requests **end to end**: REST APIs, PostgreSQL data models, and auth workflows, tested in Postman',
+      'Engineered ride matching on **location, price, and availability**, with automated **Twilio SMS** and **Resend email** alerts',
+      'Shipped code-reviewed features over Agile sprints, contributing to **266% weekly-active-user growth**',
+    ],
     link: 'https://mooberdavis.com',
     year: '2026',
-    cover: ['#c3e3f5', '#d3efd6'],
+    cover: ['#4758f4', '#8aa9fc'],
+    coverText: 'light',
+    disc: 'blue',
+    screenshot: '/projects/moober/screenshot.webp',
   },
   {
+    slug: 'concert-connections',
     title: 'Concert Connections',
     category: 'full-stack · social',
+    tagline: "A social log for the concerts you've been to.",
     description:
-      "A social app for music fans to log the concerts they've been to. Search for an artist, pick the show (city, date, and venue), and post a photo and caption, then browse a feed of everyone else's concert memories. Includes email and password accounts with JWT authentication.",
-    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB Atlas', 'JWT'],
+      "A social app for music fans to log the concerts they've been to, share photos and captions from the show, and browse everyone else's concert memories.",
+    stack: [
+      { label: 'frontend', items: ['React', 'TypeScript', 'React Router'] },
+      { label: 'backend', items: ['Node.js', 'Express', 'JWT auth'] },
+      { label: 'database', items: ['MongoDB Atlas'] },
+    ],
+    highlights: [
+      'Built a full-stack **React + Express** app backed by **MongoDB Atlas**',
+      'Implemented email and password accounts with **JWT-based authentication**',
+      'Concert logging flow: **search for an artist**, pick the show by city, date, and venue, then post an optional photo and caption',
+      'A main **feed of posts** from other fans, showing concert details, photos, captions, and usernames',
+    ],
     // no link yet: being fixed up
     year: '2026',
-    cover: ['#f6cfe0', '#d8cbf2'],
+    cover: ['#fbf9f5', '#ede6d9'],
+    disc: 'cream',
   },
 ]
+
+/** Catalog number shown on covers, e.g. NW-001 */
+export const catalogNo = (index: number) => `NW-${String(index + 1).padStart(3, '0')}`
