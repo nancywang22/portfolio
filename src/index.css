@@ -19,6 +19,7 @@
   --animate-spin-slow: spin 14s linear infinite;
   --animate-spin-fast: spin 3s linear infinite;
   --animate-fadein: fadein 0.5s ease;
+  --animate-fade: fade 0.6s ease;
 
   @keyframes float {
     0%,
@@ -36,6 +37,12 @@
     }
     to {
       width: 100%;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
 
@@ -163,6 +170,28 @@ section[id] {
         #dbd2c1,
         #faf8f3,
         #f1ece2
+      );
+  }
+
+  /* forest green and tan, to match the wildlife cover */
+  .cd-green {
+    background:
+      repeating-radial-gradient(circle, rgb(255 255 255 / 0) 0 1.5px, rgb(37 40 31 / 0.03) 1.5px 2.5px),
+      conic-gradient(
+        from 30deg,
+        #9aa56a,
+        #efe7d6,
+        #5b7343,
+        #d8c8a8,
+        #7d8c52,
+        #f6f1e6,
+        #9aa56a,
+        #e3d6bb,
+        #4f663a,
+        #efe7d6,
+        #b9b98a,
+        #d2c19f,
+        #9aa56a
       );
   }
 

@@ -22,7 +22,7 @@ export default function Hero() {
             art={BEAMED_NOTES}
             color="var(--color-pink)"
             seed={3}
-            className="absolute -top-16 left-[2%] w-20 animate-[float_7s_ease-in-out_infinite]"
+            className="absolute -top-18 left-[2%] w-20 animate-[float_7s_ease-in-out_infinite]"
           />
           <DotArt art={SPARKLE} seed={5} className="absolute -top-20 left-[42%] w-9 text-ink/80" />
           <DotArt art={TWINKLE} drop={0} className="absolute -top-6 right-[14%] w-4 text-ink/70" />
@@ -32,8 +32,8 @@ export default function Hero() {
             <Disc className="absolute top-[4%] left-[42%] w-[92%]" />
             <JewelCase
               className="relative"
-              title="the collection"
-              subtitle="cds, code & favorites"
+              title="the portfolio"
+              subtitle="a collection of my work"
               catalog="shelf no. 001"
               colors={['#9aa56a', '#c2c690']}
             />

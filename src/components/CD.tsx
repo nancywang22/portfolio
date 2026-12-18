@@ -1,4 +1,4 @@
-export type DiscFinish = 'floral' | 'silver' | 'blue' | 'cream'
+export type DiscFinish = 'floral' | 'silver' | 'blue' | 'cream' | 'green'
 
 interface DiscProps {
   className?: string

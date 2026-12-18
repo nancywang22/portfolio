@@ -89,7 +89,7 @@ export default function ProjectPage() {
                 ▶ visit project ↗
               </a>
             ) : (
-              <p className="font-mono text-xs text-muted">[ remastering · link coming soon ]</p>
+              <p className="font-mono text-xs text-muted">{project.linkNote ?? '[ remastering · link coming soon ]'}</p>
             )}
           </div>
         </div>
@@ -105,12 +105,16 @@ export default function ProjectPage() {
               src={project.screenshot}
               alt={`${project.title} screenshot`}
               loading="lazy"
-              className="mx-auto w-full max-w-4xl"
+              className={`mx-auto w-full ${project.screenshotTall ? 'max-w-sm shadow-[0_12px_30px_-12px_rgb(37_40_31/0.45)]' : 'max-w-4xl'}`}
             />
           </div>
           <figcaption className="mt-3 flex justify-between font-mono text-[11px] text-muted">
             <span>fig. 1 · the app</span>
-            {project.link && <span>{project.link.replace(/^https?:\/\//, '')}</span>}
+            {project.screenshotNote ? (
+              <span>{project.screenshotNote}</span>
+            ) : (
+              project.link && <span>{project.link.replace(/^https?:\/\//, '')}</span>
+            )}
           </figcaption>
         </figure>
       )}
